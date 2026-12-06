@@ -1,0 +1,24 @@
+{
+  "name": "schoolmanagement-ado-net-angularjs",
+  "version": "1.0.0",
+  "description": "School Management System AngularJS frontend",
+  "private": true,
+  "scripts": {
+    "start": "http-server . -p 5500 -c-1",
+    "test": "karma start karma.conf.js --single-run",
+    "test:watch": "karma start karma.conf.js"
+  },
+  "dependencies": {
+    "angular": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "angular-route": "^1.8.3"
+  },
+  "devDependencies": {
+    "http-server": "14.1.1",
+    "jasmine-core": "5.1.2",
+    "karma": "6.4.4",
+    "karma-chrome-launcher": "3.2.0",
+    "karma-cli": "2.0.0",
+    "karma-jasmine": "5.1.0"
+  }
+}

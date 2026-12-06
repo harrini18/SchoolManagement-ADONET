@@ -1,0 +1,25 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Node dependencies
+**/node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+
+# Published output and logs
+/publish/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+
+<div class="auth-card">
+    <h2>Dashboard</h2>
+
+    <p class="subtitle">
+        Welcome, {{ main.currentUser.fullName || main.currentUser.email }}
+    </p>
+
+    <p>
+        <strong>Account role:</strong>
+        {{ main.currentUser.role }}
+    </p>
+
+    <div class="dashboard-actions">
+        <button
+            type="button"
+            class="primary-button"
+            ng-click="main.openRecords()">
+            View Academic Records
+        </button>
+
+        <button
+            type="button"
+            class="secondary-button"
+            ng-click="main.logout()">
+            Logout
+        </button>
+    </div>
+</div>

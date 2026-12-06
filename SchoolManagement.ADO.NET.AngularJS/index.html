@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en" ng-app="schoolManagementApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+    <div class="app-container" ng-controller="MainController as main">
+        <header class="app-header">
+            <h1>School Management System</h1>
+            <p>Academic Management Portal</p>
+        </header>
+
+        <main class="main-content">
+            <div ng-view></div>
+        </main>
+
+        <footer class="app-footer">
+            <p>School Management System &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script src="node_modules/angular/angular.min.js"></script>
+    <script src="node_modules/angular-route/angular-route.min.js"></script>
+    <script src="src/app.js"></script>
+    <script src="src/services/authService.js"></script>
+    <script src="src/services/academicRecordService.js"></script>
+    <script src="src/controllers/mainController.js"></script>
+    <script src="src/controllers/authController.js"></script>
+    <script src="src/controllers/academicRecordController.js"></script>
+
+</body>
+</html>

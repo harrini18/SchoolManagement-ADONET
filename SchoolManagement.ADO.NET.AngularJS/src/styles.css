@@ -1,0 +1,297 @@
+
+/* ========================================
+   SCHOOL MANAGEMENT SYSTEM
+   Emerald Green & Warm Cream Theme
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f2ea;
+    color: #26352e;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    background: #145c43;
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.app-header h1 {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.app-header p {
+    margin: 0;
+    color: #e4eee7;
+    font-size: 15px;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+    flex: 1;
+}
+
+/* Login and Registration */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto;
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #e5e0d5;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(20, 92, 67, 0.10);
+}
+
+.auth-card h2 {
+    margin: 0 0 10px;
+    color: #145c43;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.subtitle {
+    margin: 0 0 30px;
+    color: #78847d;
+    text-align: center;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #26352e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    background: #fcfbf8;
+    border: 1px solid #d6ddd7;
+    border-radius: 7px;
+    color: #26352e;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #16815b;
+    box-shadow: 0 0 0 3px rgba(22, 129, 91, 0.12);
+}
+
+.primary-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #145c43;
+    border: none;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #0d4934;
+    transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+    background: #8da99b;
+    cursor: not-allowed;
+}
+
+.auth-switch {
+    margin: 25px 0 0;
+    color: #68756d;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #145c43;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Messages */
+
+.alert {
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.alert-error {
+    background: #fff0ee;
+    border: 1px solid #e9c2bd;
+    color: #a12622;
+}
+
+.alert-success {
+    background: #eaf5ee;
+    border: 1px solid #b8d9c4;
+    color: #145c43;
+}
+
+/* Dashboard */
+
+.dashboard-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.secondary-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    background: #e8e5dc;
+    color: #26352e;
+    border: 1px solid #cbd5ce;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #dcd8cc;
+}
+
+/* Academic Records */
+
+.records-container {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.records-container h2,
+.records-container h3 {
+    color: #145c43;
+}
+
+.record-form {
+    padding: 20px;
+    margin-bottom: 28px;
+    background: #f5f2ea;
+    border-radius: 8px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #dce3dd;
+    text-align: left;
+}
+
+th {
+    background: #145c43;
+    color: #ffffff;
+}
+
+tr:nth-child(even) {
+    background: #f5f2ea;
+}
+
+.small-button {
+    padding: 7px 10px;
+    margin: 2px;
+    background: #145c43;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.delete-button {
+    background: #a12622;
+}
+
+/* Footer */
+
+.app-footer {
+    padding: 18px;
+    background: #e8e5dc;
+    color: #66736b;
+    text-align: center;
+    font-size: 13px;
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+    .app-header h1 {
+        font-size: 24px;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    .auth-card {
+        padding: 26px 20px;
+    }
+
+    .records-container {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,6 @@
+@SchoolManagement.ADO.NET.API_HostAddress = http://localhost:5134
+
+GET {{SchoolManagement.ADO.NET.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

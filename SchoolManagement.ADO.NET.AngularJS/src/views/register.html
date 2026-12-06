@@ -1,0 +1,88 @@
+
+<div class="auth-card registration-card">
+    <h2>Student Registration</h2>
+    <p class="subtitle">Create your student account</p>
+
+    <div class="alert alert-error" ng-if="auth.errorMessage">
+        {{ auth.errorMessage }}
+    </div>
+
+    <div class="alert alert-success" ng-if="auth.successMessage">
+        {{ auth.successMessage }}
+    </div>
+
+    <form name="registerForm" ng-submit="auth.register()" novalidate>
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+                id="fullName"
+                type="text"
+                ng-model="auth.student.fullName"
+                placeholder="Enter your full name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="registerEmail">Email Address</label>
+            <input
+                id="registerEmail"
+                type="email"
+                ng-model="auth.student.email"
+                placeholder="Enter your email"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input
+                id="registerPassword"
+                type="password"
+                ng-model="auth.student.password"
+                placeholder="Minimum 8 characters"
+                ng-minlength="8"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="admissionNumber">Admission Number</label>
+            <input
+                id="admissionNumber"
+                type="text"
+                ng-model="auth.student.admissionNumber"
+                placeholder="Enter admission number"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="gradeLevel">Grade</label>
+            <input
+                id="gradeLevel"
+                type="text"
+                ng-model="auth.student.gradeLevel"
+                placeholder="Example: 10"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="section">Section</label>
+            <input
+                id="section"
+                type="text"
+                ng-model="auth.student.section"
+                placeholder="Example: A"
+                required>
+        </div>
+
+        <button
+            type="submit"
+            class="primary-button"
+            ng-disabled="registerForm.$invalid || auth.isLoading">
+            {{ auth.isLoading ? 'Registering...' : 'Register as Student' }}
+        </button>
+    </form>
+
+    <p class="auth-switch">
+        Already registered?
+        <a href="#!/login">Sign in here</a>
+    </p>
+</div>

@@ -1,0 +1,148 @@
+
+<div class="records-container">
+    <h2>Academic Records</h2>
+
+    <p class="subtitle">
+        View and manage academic performance
+    </p>
+
+    <div class="alert alert-error" ng-if="records.errorMessage">
+        {{ records.errorMessage }}
+    </div>
+
+    <div class="alert alert-success" ng-if="records.successMessage">
+        {{ records.successMessage }}
+    </div>
+
+    <section ng-if="records.isTeacher" class="record-form">
+        <h3>
+            {{ records.editingRecordId ? 'Edit Record' : 'Add Academic Record' }}
+        </h3>
+
+        <form ng-submit="records.saveRecord()" name="recordForm" novalidate>
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input
+                    id="studentId"
+                    type="number"
+                    min="1"
+                    ng-model="records.record.studentId"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                    id="subject"
+                    type="text"
+                    ng-model="records.record.subject"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="marks">Marks</label>
+                <input
+                    id="marks"
+                    type="number"
+                    min="0"
+                    max="100"
+                    ng-model="records.record.marks"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="grade">Grade</label>
+                <input
+                    id="grade"
+                    type="text"
+                    ng-model="records.record.grade"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="academicYear">Academic Year</label>
+                <input
+                    id="academicYear"
+                    type="text"
+                    ng-model="records.record.academicYear"
+                    placeholder="2026-2027"
+                    required>
+            </div>
+
+            <button
+                type="submit"
+                class="primary-button"
+                ng-disabled="recordForm.$invalid">
+                {{ records.editingRecordId ? 'Update Record' : 'Add Record' }}
+            </button>
+
+            <button
+                type="button"
+                class="secondary-button"
+                ng-if="records.editingRecordId"
+                ng-click="records.resetForm()">
+                Cancel Edit
+            </button>
+        </form>
+    </section>
+
+    <section class="records-list">
+        <h3>Records List</h3>
+
+        <p ng-if="records.isLoading">Loading records...</p>
+
+        <p ng-if="!records.isLoading && records.records.length === 0">
+            No academic records found.
+        </p>
+
+        <div class="table-wrapper" ng-if="records.records.length > 0">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Student ID</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                        <th>Academic Year</th>
+                        <th ng-if="records.isTeacher">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr ng-repeat="record in records.records">
+                        <td>{{ record.recordId }}</td>
+                        <td>{{ record.studentId }}</td>
+                        <td>{{ record.subject }}</td>
+                        <td>{{ record.marks }}</td>
+                        <td>{{ record.grade }}</td>
+                        <td>{{ record.academicYear }}</td>
+
+                        <td ng-if="records.isTeacher">
+                            <button
+                                type="button"
+                                class="small-button"
+                                ng-click="records.editRecord(record)">
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                class="small-button delete-button"
+                                ng-click="records.deleteRecord(record.recordId)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <button
+        type="button"
+        class="secondary-button"
+        onclick="window.location.hash='#!/dashboard'">
+        Back to Dashboard
+    </button>
+</div>
